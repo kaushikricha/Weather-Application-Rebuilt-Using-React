@@ -41,6 +41,26 @@ function App() {
       <h1>Weather App with Google Maps</h1>
 
       <WeatherForm onSearch={handleSearch} />
+
+      <button onClick={() => {
+        if (navigator.geolocation){
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const lat = position.coords.latitude;
+              const lng = position.coords.longitude;
+              handleSearch(lat, lng);
+            },
+            (error) => {
+              console.error("Error getting location:", error);
+              alert("Unable to get location. Please try again.");
+            }
+          );
+        } else {
+          alert("Geolocation is not supported by this browser.");
+        }
+      }}> 
+        Get weather for My Location 
+        </button>
       {loading? (
         <p>Loading weather data...</p>
       ): (
