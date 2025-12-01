@@ -1,8 +1,33 @@
-import React, {useState} from "react";
-import axios from "axios";
+import { useState } from "react";
 
-const WeatherForm = ({setWeatherData}) => {
-    const[ city, setCity] = useState("");
-
+function WeatherForm({ onSearch }) {
+    const [lat, setLat] = useState("");
+    const[lng, setLng] = useState("");
     
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("lat", lat, "lng", lng);
+        onSearch(lat, lng);
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <input
+                type="text"
+                placeholder="Latitude"
+                value={lat}
+                onChange={ (e) => setLat(e.target.value)}
+            />
+            <input 
+                type="text"
+                placeholder="Longitude"
+                value={lng}
+                onChange={(e) => setLng(e.target.value)}
+            />
+        
+            <button type="submit">Search</button>
+        </form>
+    );
 }
+
+export default WeatherForm;
