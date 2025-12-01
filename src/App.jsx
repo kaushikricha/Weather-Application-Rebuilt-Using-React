@@ -11,8 +11,13 @@ import MapDisplay from "./components/MapDisplay";
 function App() {
   const [weather, setWeather] = useState(null);
   const [coords, setCoords] = useState(null);
-  
+  const [loading, setLoading] = useState(false);
+    
   const handleSearch = async (lat, lng) => {
+    setLoading(true);
+    setWeather(null);
+    setCoords(null);
+
     try {
       const pointResponse = await axios.get(`https://api.weather.gov/points/${lat},${lng}`);
       const {cwa: office, gridX, gridY} = pointResponse.data.properties;
@@ -25,6 +30,8 @@ function App() {
       setCoords({ lat: Number(lat), lng: Number(lng) });
     } catch (error) {
       console.error("Error fetching weather:", error);
+    } finally {
+      setLoading(false);
     }
 
   };
@@ -34,8 +41,13 @@ function App() {
       <h1>Weather App with Google Maps</h1>
 
       <WeatherForm onSearch={handleSearch} />
-      <WeatherDisplay weatherData={weather} />
-      <MapDisplay coords={coords} />
+      {loading? (
+        <p>Loading weather data...</p>
+      ): (
+        weather && <WeatherDisplay weatherData={weather} />
+      )}
+       {coords && <MapDisplay coords={coords} />}
+        
     </>
   );
 }
