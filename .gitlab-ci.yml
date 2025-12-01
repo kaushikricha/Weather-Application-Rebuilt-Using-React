@@ -1,0 +1,39 @@
+stages:
+  - install
+  - build
+  - deploy
+
+image: node:20
+
+cache:
+  paths:
+    - node_modules/
+
+install_dependencies:
+  stage: install
+  script:  
+    - npm ci
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+build_production:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
+
+pages:
+  stage: deploy
+  script:
+    - mkdir .public
+    - cp -r dist/* .public/
+  artifacts:
+    paths:
+      - .public
+  only:
+    - main
