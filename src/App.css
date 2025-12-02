@@ -50,5 +50,12 @@ html, body, #root{
 body {
   background-color: rgb(136, 244, 226);
   margin: 0;
+  color: Black;
+  font-weight: bold;
 }
 
+button {
+  color: black;
+  -webkit-appearance: none;
+  appearance: none;
+}
