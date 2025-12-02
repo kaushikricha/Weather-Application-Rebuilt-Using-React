@@ -34,6 +34,6 @@
       - cp -r dist/* public/
     artifacts:
       paths:
-        - .public
+        - public
     only:
       - main
