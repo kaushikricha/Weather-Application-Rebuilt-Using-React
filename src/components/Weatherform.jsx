@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-function WeatherForm({ onSearch }) {
-    const [lat, setLat] = useState("");
-    const[lng, setLng] = useState("");
+function WeatherForm({ onSearch, coords }) {
+    const [lat, setLat] = useState(coords?.lat || "");
+    const[lng, setLng] = useState(coords?.lng || "");
     
+    useEffect(() => {
+        if (coords) {
+        setLat(coords.lat);
+        setLng(coords.lng);
+    }
+    }, [coords]);
+ 
+
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("lat", lat, "lng", lng);

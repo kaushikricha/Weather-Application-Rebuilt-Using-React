@@ -46,3 +46,9 @@ html, body, #root{
 .read-the-docs {
   color: #888;
 }
+
+body {
+  background-color: rgb(136, 244, 226);
+  margin: 0;
+}
+

@@ -16,8 +16,7 @@ function App() {
   const handleSearch = async (lat, lng) => {
     setLoading(true);
     setWeather(null);
-    setCoords(null);
-
+    
     try {
       const pointResponse = await axios.get(`https://api.weather.gov/points/${lat},${lng}`);
       const {cwa: office, gridX, gridY} = pointResponse.data.properties;
@@ -40,7 +39,7 @@ function App() {
     <>
       <h1>Weather App with Google Maps</h1>
 
-      <WeatherForm onSearch={handleSearch} />
+      <WeatherForm onSearch={handleSearch} coords={coords} />
 
       <button onClick={() => {
         if (navigator.geolocation){
@@ -66,7 +65,7 @@ function App() {
       ): (
         weather && <WeatherDisplay weatherData={weather} />
       )}
-       {coords && <MapDisplay coords={coords} />}
+       {<MapDisplay coords={coords || {lat: 39.8283, lng: -98.5795}} onMapClick={handleSearch} />}
         
     </>
   );
